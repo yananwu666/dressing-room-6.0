@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#FDC0E1" />
+    <title>DressingApp · Dressing Room</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+
+  <body>
+    <div class="device-frame" aria-label="iPhone 16 画布">
+      <div class="app" data-page="dressing-room">
+        <section id="dressingPage" class="page is-active" aria-label="Dressing Room 页面">
+          <header class="top-nav" role="banner">
+            <button id="sparkleReset" class="icon-button" type="button" aria-label="Reset">
+              <span class="svg-icon svg-icon--sparkle" aria-hidden="true"></span>
+            </button>
+            <h1 class="page-title">Dressing Room</h1>
+            <button id="settingsButton" class="icon-button icon-button--settings" type="button" aria-label="Settings">
+              <span class="svg-icon svg-icon--settings" aria-hidden="true"></span>
+            </button>
+          </header>
+
+          <nav class="floating-category-nav" aria-label="分类">
+            <div class="category-row category-row--top" aria-label="分类上排">
+              <button class="category-item" type="button" data-category="dresses">
+                <span class="svg-icon svg-icon--category svg-icon--dresses" aria-hidden="true"></span>
+                <span class="category-label">DRESSES</span>
+              </button>
+              <button class="category-item" type="button" data-category="pants">
+                <span class="svg-icon svg-icon--category svg-icon--pants" aria-hidden="true"></span>
+                <span class="category-label">PANTS</span>
+              </button>
+            </div>
+            <div class="category-row category-row--bottom" aria-label="分类下排">
+              <button class="category-item is-active" type="button" data-category="tops">
+                <span class="svg-icon svg-icon--category svg-icon--tops" aria-hidden="true"></span>
+                <span class="category-label">TOPS</span>
+              </button>
+              <button class="category-item" type="button" data-category="others">
+                <span class="svg-icon svg-icon--category svg-icon--others" aria-hidden="true"></span>
+                <span class="category-label">OTHERS</span>
+              </button>
+            </div>
+          </nav>
+
+          <main class="content" role="main">
+            <section class="stage" aria-label="换装舞台">
+              <div class="model-stack" aria-label="模特与衣服图层">
+                <img class="layer base-model" src="/assets/person.png" alt="Base model" />
+                <img class="layer pants-layer" alt="" aria-hidden="true" />
+                <img class="layer dresses-layer" alt="" aria-hidden="true" />
+                <img class="layer tops-layer" alt="" aria-hidden="true" />
+                <img class="layer others-layer" alt="" aria-hidden="true" />
+              </div>
+            </section>
+          </main>
+
+          <section class="assets-panel" aria-label="素材面板">
+            <div class="assets-panel__scroll" data-scroll>
+              <div class="card-grid" id="cardGrid" aria-label="素材卡片网格"></div>
+            </div>
+            <input
+              id="uploadInput"
+              class="upload-input"
+              type="file"
+              accept="image/*"
+              aria-hidden="true"
+              tabindex="-1"
+            />
+          </section>
+
+          <button id="saveOutfit" class="save-button save-button--floating" type="button">Save</button>
+
+          <nav class="bottom-nav" aria-label="底部导航">
+            <button class="bottom-nav__item is-active" type="button" data-tab="dressing-room">
+              <span class="svg-icon svg-icon--bottom svg-icon--dressing-room" aria-hidden="true"></span>
+              <span class="bottom-nav__label">DRESSING ROOM</span>
+            </button>
+            <button class="bottom-nav__item" type="button" data-tab="lookbook">
+              <span class="svg-icon svg-icon--bottom svg-icon--lookbook" aria-hidden="true"></span>
+              <span class="bottom-nav__label">LOOKBOOK</span>
+            </button>
+            <button class="bottom-nav__item" type="button" data-tab="wardrobe">
+              <span class="svg-icon svg-icon--bottom svg-icon--wardrobe" aria-hidden="true"></span>
+              <span class="bottom-nav__label">WARDROBE</span>
+            </button>
+          </nav>
+        </section>
+
+        <section id="lookbookPage" class="page is-hidden" aria-label="My Lookbook 页面">
+          <header class="lookbook-top-nav" role="banner">
+            <button id="lookbookButtonLeft" class="lookbook-nav-btn" type="button" aria-label="Go to Dressing Room">
+              <span class="lookbook-nav-btn__mark" aria-hidden="true">&#8592;</span>
+            </button>
+            <h1 class="page-title">My Lookbook</h1>
+            <button id="lookbookButtonRight" class="lookbook-nav-btn" type="button" aria-label="Go to Wardrobe">
+              <span class="lookbook-nav-btn__mark" aria-hidden="true">&#8594;</span>
+            </button>
+          </header>
+
+          <main class="lookbook-panel" role="main" aria-label="Lookbook 资产面板">
+            <div class="lookbook-panel__scroll">
+              <div id="lookbookGrid" class="lookbook-grid" aria-label="已保存穿搭列表"></div>
+            </div>
+          </main>
+
+          <nav id="lookbookBottomNav" class="bottom-nav" aria-label="Lookbook 底部导航">
+            <button class="bottom-nav__item" type="button" data-tab="dressing-room">
+              <span class="svg-icon svg-icon--bottom svg-icon--dressing-room" aria-hidden="true"></span>
+              <span class="bottom-nav__label">DRESSING ROOM</span>
+            </button>
+            <button class="bottom-nav__item is-active" type="button" data-tab="lookbook">
+              <span class="svg-icon svg-icon--bottom svg-icon--lookbook" aria-hidden="true"></span>
+              <span class="bottom-nav__label">LOOKBOOK</span>
+            </button>
+            <button class="bottom-nav__item" type="button" data-tab="wardrobe">
+              <span class="svg-icon svg-icon--bottom svg-icon--wardrobe" aria-hidden="true"></span>
+              <span class="bottom-nav__label">WARDROBE</span>
+            </button>
+          </nav>
+        </section>
+
+        <section id="wardrobePage" class="page is-hidden" aria-label="My Wardrobe 页面">
+          <header class="top-nav wardrobe-top-nav" role="banner">
+            <button id="wardrobeBackButton" class="icon-button" type="button" aria-label="返回">
+              <span class="wardrobe-back-mark" aria-hidden="true">&#8592;</span>
+            </button>
+            <h1 class="page-title">My Wardrobe</h1>
+            <button id="wardrobeSettingsButton" class="icon-button icon-button--settings" type="button" aria-label="Settings">
+              <span class="svg-icon svg-icon--settings" aria-hidden="true"></span>
+            </button>
+          </header>
+
+          <nav class="wardrobe-pill-strip" aria-label="分类筛选">
+            <button type="button" class="wardrobe-pill is-active" data-wardrobe-filter="all">All Items</button>
+            <button type="button" class="wardrobe-pill" data-wardrobe-filter="tops">Tops</button>
+            <button type="button" class="wardrobe-pill" data-wardrobe-filter="pants">Pants</button>
+            <button type="button" class="wardrobe-pill" data-wardrobe-filter="dresses">Dresses</button>
+            <button type="button" class="wardrobe-pill" data-wardrobe-filter="others">Others</button>
+          </nav>
+
+          <section class="wardrobe-main-panel" aria-label="Wardrobe 资产面板">
+            <div class="wardrobe-card-grid" id="wardrobeCardGrid" aria-label="衣服网格"></div>
+            <input
+              id="wardrobeUploadInput"
+              class="upload-input"
+              type="file"
+              accept="image/*"
+              aria-hidden="true"
+              tabindex="-1"
+            />
+          </section>
+
+          <button id="wardrobeAddFab" class="wardrobe-fab-add" type="button" aria-label="从相册添加衣服">
+            <span class="wardrobe-fab-add__icon" aria-hidden="true">+</span>
+          </button>
+
+          <nav id="wardrobeBottomNav" class="bottom-nav" aria-label="Wardrobe 底部导航">
+            <button class="bottom-nav__item" type="button" data-tab="dressing-room">
+              <span class="svg-icon svg-icon--bottom svg-icon--dressing-room" aria-hidden="true"></span>
+              <span class="bottom-nav__label">DRESSING ROOM</span>
+            </button>
+            <button class="bottom-nav__item" type="button" data-tab="lookbook">
+              <span class="svg-icon svg-icon--bottom svg-icon--lookbook" aria-hidden="true"></span>
+              <span class="bottom-nav__label">LOOKBOOK</span>
+            </button>
+            <button class="bottom-nav__item is-active" type="button" data-tab="wardrobe">
+              <span class="svg-icon svg-icon--bottom svg-icon--wardrobe" aria-hidden="true"></span>
+              <span class="bottom-nav__label">WARDROBE</span>
+            </button>
+          </nav>
+        </section>
+
+        <section id="settingsPage" class="page is-hidden" aria-label="Settings 页面">
+          <header class="settings-top-nav" role="banner">
+            <h1 class="page-title settings-top-nav__title">Settings</h1>
+          </header>
+
+          <main class="settings-content" role="main">
+            <section class="settings-section settings-section--backgrounds" aria-label="Backgrounds 面板区">
+              <h2 class="settings-section-pill settings-section-pill--pink">Background</h2>
+              <section class="settings-panel settings-panel--backgrounds" aria-label="Backgrounds 面板">
+                <div class="settings-panel__scroll">
+                  <div class="card-grid settings-grid settings-grid--backgrounds" id="backgroundGrid" aria-label="Backgrounds 网格"></div>
+                </div>
+                <input id="backgroundUploadInput" class="upload-input" type="file" accept="image/*" aria-hidden="true" tabindex="-1" />
+              </section>
+            </section>
+
+            <section class="settings-section settings-section--models" aria-label="Models 面板区">
+              <h2 class="settings-section-pill settings-section-pill--blue">Model</h2>
+              <section class="settings-panel settings-panel--models" aria-label="Models 面板">
+                <div class="settings-panel__scroll">
+                  <div class="card-grid settings-grid settings-grid--models" id="modelGrid" aria-label="Models 网格"></div>
+                </div>
+                <input id="modelUploadInput" class="upload-input" type="file" accept="image/*" aria-hidden="true" tabindex="-1" />
+              </section>
+            </section>
+          </main>
+
+          <nav id="settingsBottomNav" class="bottom-nav bottom-nav--settings" aria-label="Settings 底部导航">
+            <button class="bottom-nav__item" type="button" data-tab="dressing-room">
+              <span class="svg-icon svg-icon--bottom svg-icon--dressing-room" aria-hidden="true"></span>
+              <span class="bottom-nav__label">DRESSING ROOM</span>
+            </button>
+            <button class="bottom-nav__item" type="button" data-tab="lookbook">
+              <span class="svg-icon svg-icon--bottom svg-icon--lookbook" aria-hidden="true"></span>
+              <span class="bottom-nav__label">LOOKBOOK</span>
+            </button>
+            <button class="bottom-nav__item" type="button" data-tab="wardrobe">
+              <span class="svg-icon svg-icon--bottom svg-icon--wardrobe" aria-hidden="true"></span>
+              <span class="bottom-nav__label">WARDROBE</span>
+            </button>
+          </nav>
+        </section>
+
+        <!-- 全局删除确认气泡 -->
+        <div id="deleteDialog" class="delete-dialog" role="dialog" aria-hidden="true">
+          <span class="delete-dialog__label">Delete</span>
+        </div>
+      </div>
+    </div>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>

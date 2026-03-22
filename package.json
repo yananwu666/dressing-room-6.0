@@ -1,0 +1,7 @@
+{
+  "name": "dressing-room",
+  "private": true,
+  "scripts": {
+    "sync-clothes": "node scripts/sync-clothes.mjs"
+  }
+}

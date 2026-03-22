@@ -1,0 +1,52 @@
+{
+  "generatedAt": 0,
+  "tops": [
+    "top_08.png",
+    "top_09.png",
+    "top_10.png",
+    "top_11.png",
+    "top_12.png",
+    "top_13.png",
+    "top_14.png",
+    "top_15.png",
+    "top_16.png",
+    "top_17.png",
+    "top_19.png",
+    "top_20.png",
+    "top_21.png",
+    "tops_01.png",
+    "tops_02.png",
+    "tops_03.png",
+    "tops_04.png",
+    "tops_05.png",
+    "tops_06.png",
+    "tops_07.png"
+  ],
+  "pants": [
+    "pants_01.png",
+    "pants_02.png",
+    "pants_03.png",
+    "pants_04.png",
+    "pants_05.png",
+    "pants_06.png",
+    "pants_07.png",
+    "pants_08.png",
+    "pants_09.png",
+    "pants_10.png",
+    "pants_11.png",
+    "pants_12.png",
+    "pants_13.png",
+    "pants_14.png"
+  ],
+  "dresses": [
+    "dress_01.png",
+    "dress_02.png",
+    "dress_03.png",
+    "dress_04.png",
+    "dress_05.png",
+    "dress_06.png",
+    "dress_07.png",
+    "dress_08.png"
+  ],
+  "others": ["others_01.png"]
+}
